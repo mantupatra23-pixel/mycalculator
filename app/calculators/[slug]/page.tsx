@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CALCULATORS, getRelatedCalculators, Calculator } from "@/lib/registry";
+import { CALCULATORS, getRelatedCalculators } from "@/lib/registry";
 
 import { SalaryCalculatorRenderer } from "@/components/calculators/SalaryCalculatorRenderer";
 import { TaxCalculatorRenderer } from "@/components/calculators/TaxCalculatorRenderer";
@@ -83,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Category Intelligence Engine
-function getCategoryIntelligence(calc: Calculator) {
+function getCategoryIntelligence(calc: (typeof CALCULATORS)[number]) {
   const cat = calc.category;
   const slug = calc.slug;
 
